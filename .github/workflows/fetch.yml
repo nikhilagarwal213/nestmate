@@ -1,0 +1,24 @@
+name: Fetch site
+on:
+  push:
+    paths: ['.github/workflows/fetch.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download index.html
+        run: |
+          curl -L "https://drive.usercontent.google.com/download?id=1f-jsPZcOmj1ZfpCiGN-a_ah15gPc_XoS&export=download&confirm=t" -o index.html
+          ls -l index.html
+          grep -q "NestMate" index.html
+      - name: Commit
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add index.html
+          git commit -m "Add NestMate website" || echo "no changes"
+          git push
