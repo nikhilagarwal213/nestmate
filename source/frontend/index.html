@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NestMate – Find a student PG on the map</title>
+<meta name="description" content="NestMate is a PG finder for students in India. Search any city on Google Maps, compare photos, rent and reviews, and request a booking from the owner.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://images.pexels.com">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="demo" role="note">Prototype: listings, people and starting reviews are sample data. Photos are representative. Bookings, messages and complaints are saved on a shared test server, so please don’t enter private details.</div>
+<header><div class="wrap">
+  <a class="logo" href="#home"><svg width="34" height="28" viewBox="0 0 34 28" aria-hidden="true"><path d="M10 2h18a5 5 0 0 1 5 5v14a5 5 0 0 1-5 5H10C5 26 1 20.500 1 14S5 2 10 2z" fill="#ffb31a"/><circle cx="8.500" cy="14" r="3" fill="#fff" stroke="#2b1c00" stroke-width="1.400"/><path d="M15 14.500 22 8.500l7 6V21h-4.500v-4h-5v4H15z" fill="#2b1c00"/></svg>NestMate</a>
+  <nav aria-label="Workspace"><a href="#home">Explore</a><a href="#student">Student</a><a href="#owner">Owner</a><a href="#admin">Admin</a></nav><a class="btn alt sm" href="#compare" id="cmpb">Compare (0)</a><button class="btn alt sm" id="thm" type="button" aria-label="Toggle dark mode">Theme</button><button class="btn sm" id="auth" type="button">Sign in</button>
+</div></header>
+<div id="ann"></div>
+<section id="hero" aria-label="Find a PG on the map">
+ <div class="finder"><h1>Find your PG on the map.</h1><p>Search your college city, then tap a price to look inside.</p>
+  <div class="sbox"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" aria-hidden="true"><circle cx="8.500" cy="8.500" r="6"/><path d="m13 13 5 5"/></svg><input id="sq" role="combobox" aria-label="Search a city, area or PG" aria-expanded="false" aria-controls="sug" aria-autocomplete="list" autocomplete="off" placeholder="City, area or PG name"><button type="button" class="sx" id="sxx" aria-label="Clear search" hidden>×</button><ul id="sug" role="listbox" aria-label="Suggestions" hidden></ul></div>
+  <div id="crumbs"></div><div class="foot"><b id="fcount"></b><button type="button" class="btn sm" id="seel">See the list</button></div></div>
+ <div id="map" data-mode="embed"><div id="gbase"></div><div id="surf"></div><div id="pins"></div><div id="peek" hidden></div><div id="blk" role="alert" hidden><b>Google Maps and the photos are blocked here</b><span id="blt"></span></div>
+  <div class="mctl"><button type="button" id="nm1" aria-label="PGs near me" title="PGs near me"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6"/><circle cx="11" cy="11" r="1.500" fill="currentColor"/><path d="M11 1v4M11 17v4M1 11h4M17 11h4"/></svg></button><button type="button" id="zi" aria-label="Zoom in">+</button><button type="button" id="zo" aria-label="Zoom out">−</button></div></div>
+</section>
+<div id="band"></div>
+<main class="wrap" id="app" tabindex="-1"></main>
+<div class="wrap"><footer>NestMate is a student-living prototype. Sign-in here is a demo with no password or OTP check. A live version needs a backend for accounts, OTP login, bookings and moderation. Photos from Pexels. Town locations from GeoNames (CC BY 4.0).</footer></div>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="js/backend-connection.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
