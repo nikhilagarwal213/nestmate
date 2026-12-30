@@ -1,0 +1,20 @@
+name: Fetch app
+on:
+  push:
+    paths: ['.github/workflows/fetch-app.yml']
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p app
+          curl -L "https://drive.usercontent.google.com/download?id=1ESGBgtQq1lfSRprD_YjT15CBGkiEixY2&export=download&confirm=t" -o app/index.html
+          echo "3000a10dc393e80372c532f8d8edd9b2666322b0d1c91827139c35bef603cf25  app/index.html" | sha256sum -c -
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add app/index.html
+          git commit -m "Add NestMate app with backend"
+          git push
