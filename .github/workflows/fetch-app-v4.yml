@@ -1,0 +1,24 @@
+name: Fetch app v4
+on:
+  push:
+    paths: ['.github/workflows/fetch-app-v4.yml']
+permissions:
+  contents: write
+  pages: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl -L "https://drive.usercontent.google.com/download?id=1O8anI27YaB4UDb2LY9R91IvgJY9FiEOk&export=download&confirm=t" -o /tmp/a.zip
+          echo "3505b43a706030765ac969e3991e3da03877dcf527679aed64461092dfe1c3f2  /tmp/a.zip" | sha256sum -c -
+          unzip -o /tmp/a.zip -d .
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add app source
+          git commit -m "Add email code sign-in and source code"
+          git push
+          gh api -X POST repos/$GITHUB_REPOSITORY/pages/builds
