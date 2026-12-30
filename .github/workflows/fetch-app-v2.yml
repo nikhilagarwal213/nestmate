@@ -1,0 +1,24 @@
+name: Fetch app v2
+on:
+  push:
+    paths: ['.github/workflows/fetch-app-v2.yml']
+permissions:
+  contents: write
+  pages: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl -L "https://drive.usercontent.google.com/download?id=1yiQZBxW2dRwsd0tr-7jN9QLaabmu4F6O&export=download&confirm=t" -o /tmp/a.zip
+          echo "02e71741aab73620fcee2024c2c6a21487d8b16e6868b802bb28e103c119ffce  /tmp/a.zip" | sha256sum -c -
+          unzip -o /tmp/a.zip -d app
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add app
+          git commit -m "Add comment moderation, photos and videos"
+          git push
+          gh api -X POST repos/$GITHUB_REPOSITORY/pages/builds
